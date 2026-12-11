@@ -494,7 +494,10 @@ function xrInput(frame) {
   for (const h of handModels) if (!h.tracking) resetHand(h.state);
 }
 function xrMovement(dt, frame) {
-  setRig(); xrInput(frame);
+  setRig();
+  // Three.js normally updates this during render, after game physics.
+  renderer.xr.updateCamera(camera);
+  xrInput(frame);
   if (!xrSession) return;
   const head = getHeadPosition();
   const headOffset = head.clone().sub(player.position);
@@ -646,5 +649,5 @@ renderer.setAnimationLoop(animate);
 
 // Read-only diagnostics for smoke checks and bug reports; no network or analytics.
 window.gilla = {
-  get state() { return { playing, xr: !!xrSession, mode: round.mode, score: round.score, time: round.time, elapsed: round.elapsed, ended: round.ended, position: player.position.toArray(), grounded: player.grounded, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, trackedHands: handModels.filter(h => h.tracking).length, anchoredHands: handModels.filter(h => h.state.anchor).length }; },
+  get state() { return { playing, xr: !!xrSession, mode: round.mode, score: round.score, time: round.time, elapsed: round.elapsed, ended: round.ended, position: player.position.toArray(), head: getHeadPosition().toArray(), hands: handModels.map(h => ({ tracked: h.tracking, raw: h.raw.toArray(), position: h.root.position.toArray(), anchored: !!h.state.anchor })), grounded: player.grounded, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, trackedHands: handModels.filter(h => h.tracking).length, anchoredHands: handModels.filter(h => h.state.anchor).length }; },
 };
