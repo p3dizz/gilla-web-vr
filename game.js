@@ -305,7 +305,7 @@ function endRound(won) {
   $('result-title').textContent = title; $('result-detail').textContent = detail;
   if (xrSession) {
     drawBoard(endPanelTexture, [title, detail, 'A ИЛИ КУРОК — ЕЩЁ РАУНД', 'X — В ГЛАВНОЕ МЕНЮ']);
-    const xrCamera = renderer.xr.getCamera();
+    const xrCamera = camera;
     endPanel.position.copy(xrCamera.getWorldPosition(v3())).add(v3(0, -.08, -1.55).applyQuaternion(xrCamera.getWorldQuaternion(new THREE.Quaternion())));
     endPanel.quaternion.copy(xrCamera.getWorldQuaternion(new THREE.Quaternion())); endPanel.visible = true;
   } else { document.exitPointerLock?.(); $('result').hidden = false; }
@@ -401,7 +401,7 @@ function updateBots(dt, t) {
   }
 }
 
-function getHeadPosition() { return xrSession ? renderer.xr.getCamera().getWorldPosition(v3()) : camera.getWorldPosition(v3()); }
+function getHeadPosition() { return camera.getWorldPosition(v3()); }
 function setRig() { rig.position.copy(player.position); rig.rotation.set(0, player.yaw, 0); rig.updateMatrixWorld(true); }
 function collideMove(delta, headOffset) {
   const result = moveBody(player.position, delta, headOffset, colliders);
