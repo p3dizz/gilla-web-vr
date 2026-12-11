@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142a24">
+  <meta name="description" content="GILLA — браузерные VR-догонялки. Отталкивайся руками, забирайся на деревья и лови стаю. WebXR для Meta Quest.">
+  <title>GILLA — выше веток</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="world" aria-label="Трёхмерный лес GILLA"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <header id="header">
+    <a class="brand" href="./" aria-label="GILLA — главная"><span class="brand-mark">g</span>gilla<span class="brand-dot">®</span></a>
+    <div class="top-note"><i></i> WEBXR EXPERIENCE <span>/</span> 01</div>
+    <button id="sound" class="icon-button" aria-label="Включить звук" title="Звук">ЗВУК <span id="sound-state">ВЫКЛ</span></button>
+  </header>
+
+  <main id="menu">
+    <section class="intro">
+      <div class="eyebrow"><span class="line"></span> ЛЕС ПРИНАДЛЕЖИТ СТАЕ</div>
+      <h1>ВЫШЕ<br><span>ВЕТОК.</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 78 78 18M24 18h54v54"/></svg></h1>
+      <p class="lead">Здесь ноги не нужны.<br>Отталкивайся руками. Цепляйся за мир.<br>И попробуй поймать остальных.</p>
+      <div class="mode-picker" role="group" aria-label="Режим игры">
+        <button class="mode active" data-mode="chase" aria-pressed="true"><span>01</span> ДОГОНЯЛКИ</button>
+        <button class="mode" data-mode="escape" aria-pressed="false"><span>02</span> ПОБЕГ</button>
+        <button class="mode" data-mode="free" aria-pressed="false"><span>03</span> СВОБОДА</button>
+      </div>
+      <p id="mode-description" class="mode-description">Ты водишь. Поймай четырёх горилл за две минуты.</p>
+      <button id="enter-vr" class="primary" disabled><span id="vr-label">ПРОВЕРЯЕМ VR…</span><span class="arrow">↗</span></button>
+      <button id="desktop" class="secondary">Исследовать на экране <span>↗</span></button>
+      <p id="vr-status" class="vr-status" role="status">Загружаем лес…</p>
+    </section>
+    <aside class="scene-note"><span class="cross">+</span><div>CANOPY FOREST<span>Открытая карта · 4 бота · без установки</span></div></aside>
+    <div class="orbit-badge" aria-hidden="true"><span>MOVE WITH YOUR HANDS</span><svg viewBox="0 0 64 64"><path d="m19 42-5-17q-1-5 3-5t5 4l2 7V15q0-5 4-5t4 5v14-17q0-5 4-5t4 5v18-12q0-5 4-5t4 5v18l3-4q4-5 7-2t0 7L45 53H26Z"/></svg><span>STAY WILD. GO UP.</span></div>
+  </main>
+
+  <footer id="footer"><span>РУКИ — ТВОЙ ДВИГАТЕЛЬ.</span><button id="help-button">Как играть <span>↗</span></button><span class="footer-right">СОЗДАНО ДЛЯ VR <i>✳</i></span></footer>
+
+  <div id="hud" hidden>
+    <div class="hud-brand">gilla<span> / CANOPY</span></div>
+    <div class="score-box"><span id="role-label">ТЫ ВОДИШЬ</span><strong id="score">0 / 4</strong><span id="timer">02:00</span></div>
+    <button id="pause">МЕНЮ <kbd>Esc</kbd></button>
+    <div id="crosshair" aria-hidden="true">+</div>
+    <div id="game-hint">WASD — движение · Мышь — обзор · Пробел — прыжок · E — поймать · R — на старт</div>
+    <div id="lock-hint" hidden>Нажми на лес, чтобы управлять камерой</div>
+  </div>
+  <div id="toast" role="status"></div>
+  <div id="result" class="modal-backdrop" hidden>
+    <section class="modal result-card"><div class="eyebrow">КОНЕЦ РАУНДА</div><h2 id="result-title">СТАЯ ПОЙМАНА.</h2><p id="result-detail"></p><button id="again" class="primary">ЕЩЁ РАУНД <span>↗</span></button><button id="back-menu" class="secondary">В главное меню</button></section>
+  </div>
+  <div id="help" class="modal-backdrop" hidden>
+    <section class="modal"><button id="close-help" class="close" aria-label="Закрыть">×</button><div class="eyebrow">БЫСТРЫЙ СТАРТ</div><h2>ПОЧУВСТВУЙ<br>ОПОРУ.</h2><div class="help-row"><span>01</span><p><b>Толкайся ладонями</b>Положи руку на землю или стену и отведи её назад. Движение руки от опоры двигает тебя.</p></div><div class="help-row"><span>02</span><p><b>Хватай и забирайся</b>Удерживай Grip у поверхности и подтягивайся. Отпусти на ходу, чтобы прыгнуть.</p></div><div class="help-row"><span>03</span><p><b>Поймай стаю</b>Касайся горилл рукой. Правый стик поворачивает на 30°. Кнопка A возвращает на старт, X открывает меню.</p></div><p class="help-small">VR: открой сайт в Meta Quest Browser и нажми «Войти в VR». Поддерживаются контроллеры и отслеживание рук: щипок заменяет Grip. На ПК: WASD, мышь, Пробел, Shift и E. Телефон подходит для просмотра страницы; играть удобнее в шлеме или на ПК.</p></section>
+  </div>
+  <div id="load-error" class="fatal" hidden><h2>Лес не загрузился</h2><p id="error-detail">Обнови страницу в современном браузере с WebGL.</p></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
